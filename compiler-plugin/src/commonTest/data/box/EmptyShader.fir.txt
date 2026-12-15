@@ -1,0 +1,34 @@
+FILE: EmptyShader.kt
+    @R|dev/emwi/zzz/kshader/runtime/annotation/Shader|() public final class EmptyShader : R|kotlin/Any| {
+        public constructor(): R|EmptyShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|kotlin/Unit|
+
+            private constructor(): R|EmptyShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    public final fun box(): R|kotlin/String| {
+        lval actual: R|kotlin/String| = Q|EmptyShader|.R|/EmptyShader.Companion.shaderCode|
+        lval expected: R|kotlin/String| = String()
+        ^box when () {
+            ==(R|<local>/actual|, R|<local>/expected|) ->  {
+                String(OK)
+            }
+            else ->  {
+                <strcat>(String(Fail:), String(
+), String(Expected: ), R|<local>/expected|, String(
+), String(Actual:   ), R|<local>/actual|)
+            }
+        }
+
+    }

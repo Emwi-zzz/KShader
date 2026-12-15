@@ -1,15 +1,20 @@
 plugins {
-    kotlin("multiplatform")
+    alias(libs.plugins.kotlinMultiplatform)
 }
 val generatedPath = rootProject.extra["generatedPath"] as String
+
+/*
 val skslTypeGeneratorTask = project.tasks.register("skslTypeGenerator") {
     dependsOn(":sksl-typegen:run")
     outputs.dir(generatedPath)
 }
 
+
 @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
 kotlin.sourceSets.getByName("commonMain").generatedKotlin.srcDir(skslTypeGeneratorTask)
 
+
+*/
 kotlin {
     jvmToolchain(25)
     jvm {
@@ -30,13 +35,13 @@ kotlin {
         }
         commonTest {
             dependencies {
-                implementation(kotlin("test"))
+                implementation(libs.kotlin.test)
             }
         }
         jvmTest {
             kotlin.srcDirs("src/test/kotlin")
             dependencies {
-                implementation(kotlin("reflect"))
+                implementation(libs.kotlin.reflect)
             }
         }
     }

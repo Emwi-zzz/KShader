@@ -15,9 +15,10 @@ import androidx.compose.ui.graphics.asComposeShader
 import androidx.compose.ui.window.ComposeViewport
 import dev.emwi.zzz.kotlin.sksl.dsl.core.*
 import dev.emwi.zzz.kotlin.sksl.dsl.core.sema.fn
-import dev.emwi.zzz.kotlin.sksl.dsl.core.sema.loop
-import dev.emwi.zzz.kotlin.sksl.dsl.core.sema.uniform
+import dev.emwi.zzz.kshader.core.sema.loop
+import dev.emwi.zzz.kshader.core.sema.uniform
 import dev.emwi.zzz.kotlin.sksl.dsl.core.type.*
+import dev.emwi.zzz.kotlin.sksl.k2.SkiaShader
 import kotlinx.browser.document
 import org.jetbrains.skia.RuntimeEffect
 import org.jetbrains.skia.RuntimeShaderBuilder
@@ -27,10 +28,16 @@ import org.jetbrains.skia.RuntimeShaderBuilder
  * Source: https://twitter.com/notargs/status/1250468645030858753
  */
 
+@SkiaShader
+class Example{
+}
+
+val x = Example()
+
 fun buildNotargsShaderCode(): String {
-    val notargsShader = shader {
-        val iTime by uniform(SFloat)
-        val iResolution by uniform(SFloat2)
+    val notargsShader = _root_ide_package_.dev.emwi.zzz.kshader.core.shader {
+        val iTime by _root_ide_package_.dev.emwi.zzz.kshader.core.sema.uniform(SFloat)
+        val iResolution by _root_ide_package_.dev.emwi.zzz.kshader.core.sema.uniform(SFloat2)
 
         val f by fn(SFloat3, SFloat) { p ->
             val p_z by p.z - iTime * 10.0.f
@@ -43,7 +50,7 @@ fun buildNotargsShaderCode(): String {
         main { fragcoord ->
             val d by 0.5.f - float3(fragcoord.xy, 1.0.f) / iResolution.y
             var p by float3(0.0.f)
-            loop(0 until 32) {
+            _root_ide_package_.dev.emwi.zzz.kshader.core.sema.loop(0 until 32) {
                 p += f(p) * d
             }
             val col by (sin(p) + float3(2.0.f, 5.0.f, 12.0.f)) / length(p)

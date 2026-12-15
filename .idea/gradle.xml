@@ -8,11 +8,14 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/compiler-plugin" />
+            <option value="$PROJECT_DIR$/compiler-plugin-k2" />
             <option value="$PROJECT_DIR$/core" />
+            <option value="$PROJECT_DIR$/run-time" />
             <option value="$PROJECT_DIR$/sksl-typegen" />
+            <option value="$PROJECT_DIR$/test" />
           </set>
         </option>
-        <option name="myGradleHome" value="" />
       </GradleProjectSettings>
       <GradleProjectSettings>
         <compositeConfiguration>
@@ -21,8 +24,12 @@
               <build path="$PROJECT_DIR$" name="KShader">
                 <projects>
                   <project path="$PROJECT_DIR$" />
+                  <project path="$PROJECT_DIR$/compiler-plugin" />
+                  <project path="$PROJECT_DIR$/compiler-plugin-k2" />
                   <project path="$PROJECT_DIR$/core" />
+                  <project path="$PROJECT_DIR$/run-time" />
                   <project path="$PROJECT_DIR$/sksl-typegen" />
+                  <project path="$PROJECT_DIR$/test" />
                 </projects>
               </build>
             </builds>
@@ -32,12 +39,15 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/compiler-plugin" />
+            <option value="$PROJECT_DIR$/compiler-plugin-k2" />
             <option value="$PROJECT_DIR$/core" />
+            <option value="$PROJECT_DIR$/run-time" />
             <option value="$PROJECT_DIR$/samples/wasm" />
             <option value="$PROJECT_DIR$/sksl-typegen" />
+            <option value="$PROJECT_DIR$/test" />
           </set>
         </option>
-        <option name="myGradleHome" value="" />
       </GradleProjectSettings>
     </option>
   </component>
