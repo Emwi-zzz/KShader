@@ -1,7 +1,6 @@
 // RUN_PIPELINE_TILL: FRONTEND
 
-import dev.emwi.zzz.kshader.runtime.annotation.Shader
-
+import dev.emwi.zzz.kshader.common.annotation.Shader
 @Shader
 class ShaderClass
 

@@ -1,5 +1,5 @@
 FILE: KShaderFirAnnotationChecker.kt
-    @R|dev/emwi/zzz/kshader/runtime/annotation/Shader|() public final class ShaderClass : R|kotlin/Any| {
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class ShaderClass : R|kotlin/Any| {
         public constructor(): R|ShaderClass| {
             super<R|kotlin/Any|>()
         }
@@ -17,7 +17,7 @@ FILE: KShaderFirAnnotationChecker.kt
         }
 
     }
-    @R|dev/emwi/zzz/kshader/runtime/annotation/Shader|() public open class ShaderOpenClass : R|kotlin/Any| {
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public open class ShaderOpenClass : R|kotlin/Any| {
         public constructor(): R|ShaderOpenClass| {
             super<R|kotlin/Any|>()
         }
@@ -35,7 +35,7 @@ FILE: KShaderFirAnnotationChecker.kt
         }
 
     }
-    @R|dev/emwi/zzz/kshader/runtime/annotation/Shader|() public abstract interface ShaderInterface : R|kotlin/Any| {
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public abstract interface ShaderInterface : R|kotlin/Any| {
         public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
             public final val shaderCode: R|kotlin/String|
                 public get(): R|kotlin/String|
@@ -49,7 +49,7 @@ FILE: KShaderFirAnnotationChecker.kt
         }
 
     }
-    @R|dev/emwi/zzz/kshader/runtime/annotation/Shader|() public sealed class ShaderSealedClass : R|kotlin/Any| {
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public sealed class ShaderSealedClass : R|kotlin/Any| {
         protected constructor(): R|ShaderSealedClass| {
             super<R|kotlin/Any|>()
         }
@@ -67,7 +67,7 @@ FILE: KShaderFirAnnotationChecker.kt
         }
 
     }
-    @R|dev/emwi/zzz/kshader/runtime/annotation/Shader|() public final enum class ShaderEnumClass : R|kotlin/Enum<ShaderEnumClass>| {
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final enum class ShaderEnumClass : R|kotlin/Enum<ShaderEnumClass>| {
         private constructor(): R|ShaderEnumClass| {
             super<R|kotlin/Enum<ShaderEnumClass>|>()
         }
@@ -94,7 +94,7 @@ FILE: KShaderFirAnnotationChecker.kt
         }
 
     }
-    @R|dev/emwi/zzz/kshader/runtime/annotation/Shader|() public sealed interface ShaderSealedInterface : R|kotlin/Any| {
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public sealed interface ShaderSealedInterface : R|kotlin/Any| {
         public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
             public final val shaderCode: R|kotlin/String|
                 public get(): R|kotlin/String|

@@ -16,10 +16,12 @@ pluginDevKit {
         "dev.emwi.zzz.kshader.plugin.test.GenerateTestsKt"
 
     dependencies {
+        commonMainImplementation(project(":common"))
         commonMainImplementation(project(":core"))
     }
 
     testDataLibraries {
         common(project(":run-time"))
+        common(project(":common"))
     }
 }

@@ -32,6 +32,9 @@ kotlin {
     sourceSets {
         commonMain {
             kotlin.srcDirs("src/main/kotlin")
+            dependencies {
+                implementation(project(":common"))
+            }
         }
         commonTest {
             dependencies {

@@ -1,5 +1,5 @@
 FILE: CompanionInheritingProperly.kt
-    @R|dev/emwi/zzz/kshader/runtime/annotation/Shader|() public final class ShaderClass : R|kotlin/Any| {
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class ShaderClass : R|kotlin/Any| {
         public constructor(): R|ShaderClass| {
             super<R|kotlin/Any|>()
         }

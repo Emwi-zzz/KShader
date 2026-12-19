@@ -24,8 +24,6 @@ plugins {
 rootProject.name = "KShader"
 
 include("core")
-include("sksl-typegen")
-include("compiler-plugin-k2")
-include("test")
 include("run-time")
 include("compiler-plugin")
+include("common")
