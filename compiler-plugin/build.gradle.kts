@@ -18,6 +18,8 @@ pluginDevKit {
     dependencies {
         commonMainImplementation(project(":common"))
         commonMainImplementation(project(":core"))
+        commonTestImplementation(project(":run-time"))
+        commonTestImplementation(libs.kctfork.core)
     }
 
     testDataLibraries {

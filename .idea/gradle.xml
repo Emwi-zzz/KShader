@@ -10,6 +10,7 @@
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/common" />
             <option value="$PROJECT_DIR$/compiler-plugin" />
+            <option value="$PROJECT_DIR$/compose" />
             <option value="$PROJECT_DIR$/core" />
             <option value="$PROJECT_DIR$/run-time" />
           </set>
@@ -24,6 +25,7 @@
                   <project path="$PROJECT_DIR$" />
                   <project path="$PROJECT_DIR$/common" />
                   <project path="$PROJECT_DIR$/compiler-plugin" />
+                  <project path="$PROJECT_DIR$/compose" />
                   <project path="$PROJECT_DIR$/core" />
                   <project path="$PROJECT_DIR$/run-time" />
                 </projects>
@@ -37,6 +39,7 @@
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/common" />
             <option value="$PROJECT_DIR$/compiler-plugin" />
+            <option value="$PROJECT_DIR$/compose" />
             <option value="$PROJECT_DIR$/core" />
             <option value="$PROJECT_DIR$/run-time" />
             <option value="$PROJECT_DIR$/samples/wasm" />

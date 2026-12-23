@@ -8,4 +8,7 @@ import org.jetbrains.kotlin.name.Name
 object KShaderClassId {
     val shaderAnnotation = dev.emwi.zzz.kshader.common.annotation.Shader::class.classId
     val compiledShaderInterface = ClassId(FqName("dev.emwi.zzz.kshader.runtime"), Name.identifier("CompiledShader"))
+    val shaderEffect = ClassId(FqName("dev.emwi.zzz.kshader.common"), Name.identifier("ShaderEffect"))
+    val shaderUniform = ClassId(FqName("dev.emwi.zzz.kshader.common"), Name.identifier("ShaderUniform"))
+    val shaderUniformValue = ClassId(FqName("dev.emwi.zzz.kshader.common"), Name.identifier("ShaderUniformValue"))
 }

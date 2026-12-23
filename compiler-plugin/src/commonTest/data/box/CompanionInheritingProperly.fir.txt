@@ -8,7 +8,7 @@ FILE: CompanionInheritingProperly.kt
             public final val shaderCode: R|kotlin/String|
                 public get(): R|kotlin/String|
 
-            public final operator fun invoke(): R|kotlin/Unit|
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
 
             private constructor(): R|ShaderClass.Companion| {
                 super<R|kotlin/Any|>()

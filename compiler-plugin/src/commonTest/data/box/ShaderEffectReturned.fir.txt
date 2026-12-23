@@ -1,0 +1,55 @@
+FILE: ShaderEffectReturned.kt
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class PulseShader : R|kotlin/Any| {
+        public constructor(time: R|kotlin/Double|, count: R|kotlin/Int|): R|PulseShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final val time: R|kotlin/Double| = R|<local>/time|
+            public get(): R|kotlin/Double|
+
+        public final val count: R|kotlin/Int| = R|<local>/count|
+            public get(): R|kotlin/Int|
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(time: R|kotlin/Double|, count: R|kotlin/Int|): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|PulseShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    public final fun box(): R|kotlin/String| {
+        lval effect: R|dev/emwi/zzz/kshader/common/ShaderEffect| = Q|PulseShader|.R|/PulseShader.Companion.invoke|(Double(1.5), Int(3))
+        when () {
+            !==(R|<local>/effect|.R|dev/emwi/zzz/kshader/common/ShaderEffect.compiledShader|, Q|PulseShader|) ->  {
+                ^box String(Fail: compiledShader mismatch)
+            }
+        }
+
+        when () {
+            !=(R|<local>/effect|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.size: R|kotlin/Int|>|, Int(2)) ->  {
+                ^box <strcat>(String(Fail: expected 2 uniforms, got ), R|<local>/effect|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.size: R|kotlin/Int|>|)
+            }
+        }
+
+        lval u0: R|dev/emwi/zzz/kshader/common/ShaderUniform| = R|<local>/effect|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.get: R|dev/emwi/zzz/kshader/common/ShaderUniform|>|(Int(0))
+        lval u1: R|dev/emwi/zzz/kshader/common/ShaderUniform| = R|<local>/effect|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.get: R|dev/emwi/zzz/kshader/common/ShaderUniform|>|(Int(1))
+        when () {
+            !=(R|<local>/u0|.R|dev/emwi/zzz/kshader/common/ShaderUniform.name|, String(time)) || !=(R|<local>/u0|.R|dev/emwi/zzz/kshader/common/ShaderUniform.value|, Q|dev/emwi/zzz/kshader/common/ShaderUniformValue|.R|dev/emwi/zzz/kshader/common/ShaderUniformValue.FloatValue.FloatValue|(Double(1.5))) ->  {
+                ^box <strcat>(String(Fail: unexpected first uniform ), R|<local>/u0|)
+            }
+        }
+
+        when () {
+            !=(R|<local>/u1|.R|dev/emwi/zzz/kshader/common/ShaderUniform.name|, String(count)) || !=(R|<local>/u1|.R|dev/emwi/zzz/kshader/common/ShaderUniform.value|, Q|dev/emwi/zzz/kshader/common/ShaderUniformValue|.R|dev/emwi/zzz/kshader/common/ShaderUniformValue.IntValue.IntValue|(Int(3))) ->  {
+                ^box <strcat>(String(Fail: unexpected second uniform ), R|<local>/u1|)
+            }
+        }
+
+        ^box String(OK)
+    }

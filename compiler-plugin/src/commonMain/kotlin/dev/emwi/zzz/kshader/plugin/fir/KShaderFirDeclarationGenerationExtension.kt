@@ -1,6 +1,7 @@
 package dev.emwi.zzz.kshader.plugin.fir
 
 import dev.emwi.zzz.kshader.plugin.common.KShaderClassId.compiledShaderInterface
+import dev.emwi.zzz.kshader.plugin.common.KShaderClassId.shaderEffect
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
@@ -118,7 +119,10 @@ class KShaderFirDeclarationGenerationExtension(session: FirSession) : FirDeclara
             owner = owner,
             key = ShaderCompanionInvokeKey,
             name = INVOKE_FUNCTION_NAME,
-            returnType = session.builtinTypes.unitType.coneType,
+            returnType = shaderEffect.constructClassLikeType(
+                typeArguments = emptyArray(),
+                isMarkedNullable = false,
+            ),
         ) {
             status { isOperator = true }
             outerClass.primaryConstructorParams().forEach { param ->

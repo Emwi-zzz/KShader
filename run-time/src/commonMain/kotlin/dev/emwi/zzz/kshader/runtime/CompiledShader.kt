@@ -1,5 +1,3 @@
 package dev.emwi.zzz.kshader.runtime
 
-interface CompiledShader{
-
-}
+interface CompiledShader : dev.emwi.zzz.kshader.common.CompiledShader

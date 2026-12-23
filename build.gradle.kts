@@ -8,6 +8,7 @@ extra.set("generatedPath", project.layout.buildDirectory.dir("generated-src/kotl
 allprojects {
     group = "dev.emwi.zzz"
     repositories {
+        google()
         mavenCentral()
         maven("https://packages.jetbrains.team/maven/p/compiler-plugin-dev-kit/eap")
     }

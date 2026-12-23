@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+        google()
         gradlePluginPortal()
         mavenCentral()
         maven("https://packages.jetbrains.team/maven/p/compiler-plugin-dev-kit/eap")
@@ -27,3 +28,4 @@ include("core")
 include("run-time")
 include("compiler-plugin")
 include("common")
+include("compose")
