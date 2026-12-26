@@ -1,6 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="sample-mandelbrot-wasm-js">
-    <output-path>$PROJECT_DIR$/samples/mandelbrot/build/libs</output-path>
-    <root id="archive" name="sample-mandelbrot-wasm-js.jar" />
-  </artifact>
-</component>

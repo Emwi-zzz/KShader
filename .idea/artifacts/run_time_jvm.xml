@@ -1,8 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="run-time-jvm">
-    <output-path>$PROJECT_DIR$/run-time/build/libs</output-path>
-    <root id="archive" name="run-time-jvm.jar">
-      <element id="module-output" name="KShader.run-time.jvmMain" />
-    </root>
-  </artifact>
-</component>

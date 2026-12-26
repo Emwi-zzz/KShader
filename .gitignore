@@ -9,12 +9,18 @@ build/
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.idea/artifacts/
+.idea/deploymentTargetSelector.xml
 *.iws
 *.iml
 *.ipr
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+
+### Local / Tooling ###
+local.properties
+opencode.json
 
 ### Kotlin ###
 .kotlin

@@ -1,9 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="compiler-plugin-k2420-0.1.0-SNAPSHOT">
-    <output-path>$PROJECT_DIR$/compiler-plugin/build/libs</output-path>
-    <root id="archive" name="compiler-plugin-k2420-0.1.0-SNAPSHOT.jar">
-      <element id="module-output" name="KShader.compiler-plugin.k2420EntryPoint" />
-      <element id="module-output" name="KShader.compiler-plugin.k2420Main" />
-    </root>
-  </artifact>
-</component>

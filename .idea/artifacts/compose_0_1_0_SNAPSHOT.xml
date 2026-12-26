@@ -1,8 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="compose-0.1.0-SNAPSHOT">
-    <output-path>$PROJECT_DIR$/compose/build/libs</output-path>
-    <root id="archive" name="compose-0.1.0-SNAPSHOT.jar">
-      <element id="module-output" name="KShader.compose.androidMain" />
-    </root>
-  </artifact>
-</component>
