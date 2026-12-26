@@ -48,9 +48,3 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().con
         )
     }
 }
-
-tasks.register<Copy>("publishToDocs") {
-    dependsOn("wasmJsBrowserDistribution")
-    from(layout.buildDirectory.dir("dist/wasmJs/productionExecutable"))
-    into(file("../../docs"))
-}
