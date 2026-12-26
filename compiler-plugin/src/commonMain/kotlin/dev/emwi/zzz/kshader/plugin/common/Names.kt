@@ -5,6 +5,8 @@ import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
 
+const val SHADER_ENTRY_POINT_NAME: String = "main"
+
 object KShaderClassId {
     val shaderAnnotation = dev.emwi.zzz.kshader.common.annotation.Shader::class.classId
     val compiledShaderInterface = ClassId(FqName("dev.emwi.zzz.kshader.runtime"), Name.identifier("CompiledShader"))

@@ -1,6 +1,6 @@
 FILE: ShaderEffectReturned.kt
     @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class PulseShader : R|kotlin/Any| {
-        public constructor(time: R|kotlin/Double|, count: R|kotlin/Int|): R|PulseShader| {
+        private constructor(time: R|kotlin/Double|, count: R|kotlin/Int|): R|PulseShader| {
             super<R|kotlin/Any|>()
         }
 

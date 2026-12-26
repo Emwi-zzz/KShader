@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="run-time-js-0.1.0-SNAPSHOT">
+    <output-path>$PROJECT_DIR$/run-time/build/libs</output-path>
+    <root id="archive" name="run-time-js-0.1.0-SNAPSHOT.jar">
+      <element id="module-output" name="KShader.run-time.jsMain" />
+    </root>
+  </artifact>
+</component>

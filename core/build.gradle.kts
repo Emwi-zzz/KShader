@@ -1,5 +1,8 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
+    `maven-publish`
 }
 val generatedPath = rootProject.extra["generatedPath"] as String
 
@@ -18,6 +21,9 @@ kotlin.sourceSets.getByName("commonMain").generatedKotlin.srcDir(skslTypeGenerat
 kotlin {
     jvmToolchain(25)
     jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+        }
         testRuns.named("test") {
             executionTask.configure {
                 useJUnitPlatform()

@@ -17,31 +17,17 @@
         </option>
       </GradleProjectSettings>
       <GradleProjectSettings>
-        <compositeConfiguration>
-          <compositeBuild compositeDefinitionSource="SCRIPT">
-            <builds>
-              <build path="$PROJECT_DIR$" name="KShader">
-                <projects>
-                  <project path="$PROJECT_DIR$" />
-                  <project path="$PROJECT_DIR$/common" />
-                  <project path="$PROJECT_DIR$/compiler-plugin" />
-                  <project path="$PROJECT_DIR$/compose" />
-                  <project path="$PROJECT_DIR$/core" />
-                  <project path="$PROJECT_DIR$/run-time" />
-                </projects>
-              </build>
-            </builds>
-          </compositeBuild>
-        </compositeConfiguration>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/samples/mandelbrot" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/samples/mandelbrot" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
         <option name="externalProjectPath" value="$PROJECT_DIR$/samples/wasm" />
         <option name="modules">
           <set>
-            <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/common" />
-            <option value="$PROJECT_DIR$/compiler-plugin" />
-            <option value="$PROJECT_DIR$/compose" />
-            <option value="$PROJECT_DIR$/core" />
-            <option value="$PROJECT_DIR$/run-time" />
             <option value="$PROJECT_DIR$/samples/wasm" />
           </set>
         </option>

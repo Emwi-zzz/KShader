@@ -1,6 +1,6 @@
 FILE: EmptyShader.kt
     @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class EmptyShader : R|kotlin/Any| {
-        public constructor(): R|EmptyShader| {
+        private constructor(): R|EmptyShader| {
             super<R|kotlin/Any|>()
         }
 

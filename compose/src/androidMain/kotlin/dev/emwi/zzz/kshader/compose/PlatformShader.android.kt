@@ -17,6 +17,7 @@ actual class PlatformShader actual constructor(shaderCode: String) {
         } else {
             null
         }
+    private val childCache = mutableMapOf<String, PlatformShader>()
 
     actual val isSupported: Boolean
         get() = runtimeShader != null
@@ -33,7 +34,9 @@ actual class PlatformShader actual constructor(shaderCode: String) {
                 is ShaderUniformValue.FloatVecValue -> shader.setFloatUniform(uniform.name, value.values)
                 is ShaderUniformValue.IntVecValue -> shader.setIntUniform(uniform.name, value.values)
                 is ShaderUniformValue.ChildShaderValue -> {
-                    val child = PlatformShader(value.effect.shaderCode)
+                    val child = childCache.getOrPut(value.effect.shaderCode) {
+                        PlatformShader(value.effect.shaderCode)
+                    }
                     child.updateUniforms(value.effect.uniforms)
                     (child.runtimeShader as? RuntimeShader)?.let {
                         shader.setInputShader(uniform.name, it)

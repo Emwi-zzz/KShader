@@ -1,9 +1,12 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.androidKotlinMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    `maven-publish`
 }
 
 kotlin {
@@ -15,7 +18,17 @@ kotlin {
 
     jvmToolchain(25)
 
-    jvm()
+    android {
+        namespace = "dev.emwi.zzz.kshader.compose"
+        compileSdk = 37
+        minSdk = 21
+    }
+
+    jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+        }
+    }
     js {
         browser()
         nodejs()

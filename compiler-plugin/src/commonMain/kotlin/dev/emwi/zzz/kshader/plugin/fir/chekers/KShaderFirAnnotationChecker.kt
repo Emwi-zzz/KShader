@@ -19,7 +19,7 @@ import org.jetbrains.kotlin.fir.types.resolvedType
 class KShaderFirAnnotationChecker : FirRegularClassChecker(MppCheckerKind.Common) {
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirRegularClass) {
-        val isShaderAnnotated = context.session.predicateBasedProvider.matches(KShaderFirPredicates.shader, declaration)
+        val isShaderAnnotated = context.session.predicateBasedProvider.matches(KShaderFirPredicates.shaderClass, declaration)
         if (!isShaderAnnotated) return
 
         val isInvalidTarget = !declaration.classKind.isClass || declaration.modality != Modality.FINAL

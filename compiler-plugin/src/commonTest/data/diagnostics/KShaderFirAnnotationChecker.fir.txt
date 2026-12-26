@@ -1,6 +1,6 @@
 FILE: KShaderFirAnnotationChecker.kt
     @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class ShaderClass : R|kotlin/Any| {
-        public constructor(): R|ShaderClass| {
+        private constructor(): R|ShaderClass| {
             super<R|kotlin/Any|>()
         }
 
@@ -18,7 +18,7 @@ FILE: KShaderFirAnnotationChecker.kt
 
     }
     @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public open class ShaderOpenClass : R|kotlin/Any| {
-        public constructor(): R|ShaderOpenClass| {
+        private constructor(): R|ShaderOpenClass| {
             super<R|kotlin/Any|>()
         }
 
@@ -50,7 +50,7 @@ FILE: KShaderFirAnnotationChecker.kt
 
     }
     @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public sealed class ShaderSealedClass : R|kotlin/Any| {
-        protected constructor(): R|ShaderSealedClass| {
+        private constructor(): R|ShaderSealedClass| {
             super<R|kotlin/Any|>()
         }
 

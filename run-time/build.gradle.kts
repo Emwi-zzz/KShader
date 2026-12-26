@@ -1,7 +1,9 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
+    `maven-publish`
 }
 
 val generatedSwizzlesDir = layout.buildDirectory.dir("generated/kshader/commonMain/kotlin")
@@ -77,7 +79,11 @@ kotlin {
 
     jvmToolchain(25)
 
-    jvm()
+    jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+        }
+    }
     js {
         browser()
         nodejs()

@@ -3,6 +3,7 @@ package dev.emwi.zzz.kshader.plugin.ir
 import dev.emwi.zzz.kshader.core.visitor.SkslIrVisitor
 import dev.emwi.zzz.kshader.core.visitor.compile
 import dev.emwi.zzz.kshader.plugin.common.KShaderClassId
+import dev.emwi.zzz.kshader.plugin.common.SHADER_ENTRY_POINT_NAME
 import dev.emwi.zzz.kshader.plugin.fir.ShaderCodeKey
 import dev.emwi.zzz.kshader.plugin.fir.ShaderCompanionInvokeKey
 import dev.emwi.zzz.kshader.plugin.ir.util.forEachAnnotatedClass
@@ -34,6 +35,7 @@ import org.jetbrains.kotlin.ir.util.constructors
 import org.jetbrains.kotlin.ir.util.defaultType
 import org.jetbrains.kotlin.ir.util.fileOrNull
 import org.jetbrains.kotlin.ir.util.functions
+import org.jetbrains.kotlin.ir.util.properties
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
@@ -43,7 +45,7 @@ class KShaderIrExtension : IrGenerationExtension {
         val builtinsFinder = pluginContext.finderForBuiltins()
 
         moduleFragment.forEachAnnotatedClass(KShaderClassId.shaderAnnotation) { shaderClass ->
-            val hasMain = shaderClass.functions.any { it.name.asString() == "main" }
+            val hasMain = shaderClass.functions.any { it.name.asString() == SHADER_ENTRY_POINT_NAME }
             val generatedShaderCode = if (hasMain) {
                 shaderClass.toShaderIr().compile(::SkslIrVisitor)
             } else {
@@ -150,26 +152,31 @@ class KShaderIrExtension : IrGenerationExtension {
         valueExpr: IrExpression,
         type: IrType,
     ): IrExpression? {
-        val (valueClassName, converterMethod) = when {
-            type.isBoolean() -> "BoolValue" to null
-            type.isInt() -> "IntValue" to null
-            type.isDouble() -> "FloatValue" to null
-            type.isFloat() -> "HalfValue" to null
+        val (valueClassName, accessorName, isProperty) = when {
+            type.isBoolean() -> Triple("BoolValue", null, false)
+            type.isInt() -> Triple("IntValue", null, false)
+            type.isDouble() -> Triple("FloatValue", null, false)
+            type.isFloat() -> Triple("HalfValue", null, false)
             else -> {
                 val irClass = (type as? org.jetbrains.kotlin.ir.types.IrSimpleType)?.classifier?.owner as? org.jetbrains.kotlin.ir.declarations.IrClass
                     ?: return null
                 when (irClass.name.asString()) {
-                    "Float2", "Float3", "Float4", "Half2", "Half3", "Half4" -> "FloatVecValue" to "toFloatArray"
-                    "Int2", "Int3", "Int4" -> "IntVecValue" to "toIntArray"
+                    "Float2", "Float3", "Float4", "Half2", "Half3", "Half4" -> Triple("FloatVecValue", "toFloatArray", false)
+                    "Int2", "Int3", "Int4" -> Triple("IntVecValue", "toIntArray", false)
+                    "ChildShader" -> Triple("ChildShaderValue", "effect", true)
                     else -> return null
                 }
             }
         }
         val valueClassId = KShaderClassId.shaderUniformValue.createNestedClassId(Name.identifier(valueClassName))
         val valueClass = finder.findClass(valueClassId) ?: return null
-        val argExpr = if (converterMethod != null) {
+        val argExpr = if (accessorName != null) {
             val irClass = (type as org.jetbrains.kotlin.ir.types.IrSimpleType).classifier.owner as org.jetbrains.kotlin.ir.declarations.IrClass
-            val fn = irClass.functions.firstOrNull { it.name.asString() == converterMethod } ?: return null
+            val fn = if (isProperty) {
+                irClass.properties.firstOrNull { it.name.asString() == accessorName }?.getter
+            } else {
+                irClass.functions.firstOrNull { it.name.asString() == accessorName }
+            } ?: return null
             irCall(fn.symbol).apply {
                 arguments[0] = valueExpr
             }

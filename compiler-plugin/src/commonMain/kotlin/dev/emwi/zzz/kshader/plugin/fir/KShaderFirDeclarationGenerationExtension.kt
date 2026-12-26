@@ -1,7 +1,9 @@
 package dev.emwi.zzz.kshader.plugin.fir
 
+import dev.emwi.zzz.kshader.plugin.common.KShaderClassId
 import dev.emwi.zzz.kshader.plugin.common.KShaderClassId.compiledShaderInterface
 import dev.emwi.zzz.kshader.plugin.common.KShaderClassId.shaderEffect
+import dev.emwi.zzz.kshader.plugin.fir.util.isShader
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
@@ -18,6 +20,7 @@ import org.jetbrains.kotlin.fir.plugin.createDefaultPrivateConstructor
 import org.jetbrains.kotlin.fir.plugin.createMemberFunction
 import org.jetbrains.kotlin.fir.plugin.createMemberProperty
 import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
+import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassLikeSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirConstructorSymbol
@@ -43,7 +46,8 @@ class KShaderFirDeclarationGenerationExtension(session: FirSession) : FirDeclara
         )
     }
     override fun FirDeclarationPredicateRegistrar.registerPredicates() {
-        register(KShaderFirPredicates.shader)
+        register(KShaderFirPredicates.shaderClass)
+        register(KShaderFirPredicates.shaderPart)
     }
 
     override fun getNestedClassifiersNames(
@@ -138,9 +142,6 @@ class KShaderFirDeclarationGenerationExtension(session: FirSession) : FirDeclara
     }
 }
 
-context(extension : FirExtension)
-internal fun FirClassSymbol<*>.isShader(): Boolean =
-    extension.session.predicateBasedProvider.matches(KShaderFirPredicates.shader, this)
 
 
 private val COMPANION_ORIGIN = FirDeclarationOrigin.Plugin(ShaderCompanionKey)

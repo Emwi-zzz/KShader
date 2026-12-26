@@ -2,6 +2,7 @@ package dev.emwi.zzz.kshader.plugin.ir
 
 import dev.emwi.zzz.kshader.common.Builtin
 import dev.emwi.zzz.kshader.common.annotation.InternalKShaderApi
+import dev.emwi.zzz.kshader.plugin.common.SHADER_ENTRY_POINT_NAME
 import dev.emwi.zzz.kshader.core.ir.AssignmentOperator
 import dev.emwi.zzz.kshader.core.ir.BinaryOperator
 import dev.emwi.zzz.kshader.core.ir.GlobalConstant
@@ -110,7 +111,7 @@ import org.jetbrains.kotlin.name.FqName
  */
 @OptIn(InternalKShaderApi::class)
 class KotlinToShaderIRMapper(
-    private val entryPointName: String = "main",
+    private val entryPointName: String = SHADER_ENTRY_POINT_NAME,
 ) {
     private var nextSymbolId = 1
 
@@ -855,6 +856,6 @@ class KotlinToShaderIRMapper(
     }
 }
 
-fun IrClass.toShaderIr(entryPointName: String = "main"): ShaderProgram {
+fun IrClass.toShaderIr(entryPointName: String = SHADER_ENTRY_POINT_NAME): ShaderProgram {
     return KotlinToShaderIRMapper(entryPointName).visit(this)
 }

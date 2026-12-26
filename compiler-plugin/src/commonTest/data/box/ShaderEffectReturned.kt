@@ -6,7 +6,7 @@ import dev.emwi.zzz.kshader.common.annotation.Shader
 class PulseShader(val time: Double, val count: Int)
 
 fun box(): String {
-    val effect: ShaderEffect = PulseShader.invoke(time = 1.5, count = 3)
+    val effect: ShaderEffect = PulseShader(time = 1.5, count = 3)
     if (effect.compiledShader !== PulseShader) return "Fail: compiledShader mismatch"
     if (effect.uniforms.size != 2) return "Fail: expected 2 uniforms, got ${effect.uniforms.size}"
 

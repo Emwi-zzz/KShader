@@ -16,12 +16,12 @@ class KShaderFirSupertypeExtension(
     session: FirSession
 ) : FirSupertypeGenerationExtension(session) {
     override fun FirDeclarationPredicateRegistrar.registerPredicates() {
-        register(KShaderFirPredicates.shader)
+        register(KShaderFirPredicates.shaderClass)
     }
 
     override fun needTransformSupertypes(declaration: FirClassLikeDeclaration): Boolean {
         val owner = declaration.companionParentSymbol(session)?: return false
-        return session.predicateBasedProvider.matches(KShaderFirPredicates.shader, owner)
+        return session.predicateBasedProvider.matches(KShaderFirPredicates.shaderClass, owner)
     }
 
     override fun computeAdditionalSupertypes(

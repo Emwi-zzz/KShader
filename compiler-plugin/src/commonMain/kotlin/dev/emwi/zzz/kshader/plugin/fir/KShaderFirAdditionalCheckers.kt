@@ -2,7 +2,6 @@ package dev.emwi.zzz.kshader.plugin.fir
 
 import dev.emwi.zzz.kshader.plugin.fir.chekers.KShaderFirDeclarationCheckers
 import dev.emwi.zzz.kshader.plugin.fir.chekers.KShaderFirExpressionCheckers
-import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.analysis.checkers.declaration.DeclarationCheckers
 import org.jetbrains.kotlin.fir.analysis.checkers.expression.ExpressionCheckers
@@ -13,7 +12,7 @@ class KShaderFirAdditionalCheckers(
     session: FirSession,
 ):  FirAdditionalCheckersExtension(session) {
     override fun FirDeclarationPredicateRegistrar.registerPredicates() {
-        register(KShaderFirPredicates.shader)
+        register(KShaderFirPredicates.shaderClass)
     }
 
     override val declarationCheckers: DeclarationCheckers = KShaderFirDeclarationCheckers()
