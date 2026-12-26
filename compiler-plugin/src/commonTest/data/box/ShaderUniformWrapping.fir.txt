@@ -1,0 +1,112 @@
+FILE: ShaderUniformWrapping.kt
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class InnerShader : R|kotlin/Any| {
+        private constructor(gain: R|kotlin/Float|): R|InnerShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final val gain: R|kotlin/Float| = R|<local>/gain|
+            public get(): R|kotlin/Float|
+
+        public final fun main(coord: R|dev/emwi/zzz/kshader/runtime/builtin/type/Float2|): R|dev/emwi/zzz/kshader/runtime/builtin/type/Half4| {
+            ^main R|dev/emwi/zzz/kshader/runtime/builtin/type/Half4.Half4|(this@R|/InnerShader|.R|/InnerShader.gain|, this@R|/InnerShader|.R|/InnerShader.gain|, this@R|/InnerShader|.R|/InnerShader.gain|, Float(1.0))
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(gain: R|kotlin/Float|): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|InnerShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class OuterShader : R|kotlin/Any| {
+        private constructor(flag: R|kotlin/Boolean|, ratio: R|kotlin/Float|, offset: R|dev/emwi/zzz/kshader/runtime/builtin/type/Float2|, grid: R|dev/emwi/zzz/kshader/runtime/builtin/type/Int2|, bg: R|dev/emwi/zzz/kshader/runtime/builtin/type/ChildShader|): R|OuterShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final val flag: R|kotlin/Boolean| = R|<local>/flag|
+            public get(): R|kotlin/Boolean|
+
+        public final val ratio: R|kotlin/Float| = R|<local>/ratio|
+            public get(): R|kotlin/Float|
+
+        public final val offset: R|dev/emwi/zzz/kshader/runtime/builtin/type/Float2| = R|<local>/offset|
+            public get(): R|dev/emwi/zzz/kshader/runtime/builtin/type/Float2|
+
+        public final val grid: R|dev/emwi/zzz/kshader/runtime/builtin/type/Int2| = R|<local>/grid|
+            public get(): R|dev/emwi/zzz/kshader/runtime/builtin/type/Int2|
+
+        public final val bg: R|dev/emwi/zzz/kshader/runtime/builtin/type/ChildShader| = R|<local>/bg|
+            public get(): R|dev/emwi/zzz/kshader/runtime/builtin/type/ChildShader|
+
+        public final fun main(coord: R|dev/emwi/zzz/kshader/runtime/builtin/type/Float2|): R|dev/emwi/zzz/kshader/runtime/builtin/type/Half4| {
+            ^main this@R|/OuterShader|.R|/OuterShader.bg|.R|dev/emwi/zzz/kshader/runtime/builtin/type/ChildShader.eval|(R|<local>/coord|)
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(flag: R|kotlin/Boolean|, ratio: R|kotlin/Float|, offset: R|dev/emwi/zzz/kshader/runtime/builtin/type/Float2|, grid: R|dev/emwi/zzz/kshader/runtime/builtin/type/Int2|, bg: R|dev/emwi/zzz/kshader/runtime/builtin/type/ChildShader|): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|OuterShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    public final fun box(): R|kotlin/String| {
+        when () {
+            Q|InnerShader|.R|/InnerShader.Companion.shaderCode|.R|kotlin/text/contains|(String(uniform half gain;)).R|kotlin/Boolean.not|() ->  {
+                ^box <strcat>(String(Fail: missing gain uniform in InnerShader:), String(
+), Q|InnerShader|.R|/InnerShader.Companion.shaderCode|)
+            }
+        }
+
+        lval inner: R|dev/emwi/zzz/kshader/common/ShaderEffect| = Q|InnerShader|.R|/InnerShader.Companion.invoke|(Float(0.5))
+        lval outer: R|dev/emwi/zzz/kshader/common/ShaderEffect| = Q|OuterShader|.R|/OuterShader.Companion.invoke|(Boolean(true), Float(0.25), R|dev/emwi/zzz/kshader/runtime/builtin/type/Float2.Float2|(Double(1.0), Double(2.0)), R|dev/emwi/zzz/kshader/runtime/builtin/type/Int2.Int2|(Int(3), Int(4)), R|dev/emwi/zzz/kshader/runtime/builtin/type/ChildShader.ChildShader|(R|<local>/inner|))
+        when () {
+            !=(R|<local>/outer|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.size: R|kotlin/Int|>|, Int(5)) ->  {
+                ^box <strcat>(String(Fail: expected 5 uniforms, got ), R|<local>/outer|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.size: R|kotlin/Int|>|)
+            }
+        }
+
+        when () {
+            !=(R|<local>/outer|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.get: R|dev/emwi/zzz/kshader/common/ShaderUniform|>|(Int(0)).R|dev/emwi/zzz/kshader/common/ShaderUniform.value|, Q|dev/emwi/zzz/kshader/common/ShaderUniformValue|.R|dev/emwi/zzz/kshader/common/ShaderUniformValue.BoolValue.BoolValue|(Boolean(true))) ->  {
+                ^box String(Fail: flag)
+            }
+        }
+
+        when () {
+            !=(R|<local>/outer|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.get: R|dev/emwi/zzz/kshader/common/ShaderUniform|>|(Int(1)).R|dev/emwi/zzz/kshader/common/ShaderUniform.value|, Q|dev/emwi/zzz/kshader/common/ShaderUniformValue|.R|dev/emwi/zzz/kshader/common/ShaderUniformValue.HalfValue.HalfValue|(Float(0.25))) ->  {
+                ^box String(Fail: ratio)
+            }
+        }
+
+        when () {
+            !=(R|<local>/outer|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.get: R|dev/emwi/zzz/kshader/common/ShaderUniform|>|(Int(2)).R|dev/emwi/zzz/kshader/common/ShaderUniform.value|, Q|dev/emwi/zzz/kshader/common/ShaderUniformValue|.R|dev/emwi/zzz/kshader/common/ShaderUniformValue.FloatVecValue.FloatVecValue|(R|kotlin/floatArrayOf|(vararg(Float(1.0), Float(2.0))))) ->  {
+                ^box String(Fail: offset)
+            }
+        }
+
+        when () {
+            !=(R|<local>/outer|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.get: R|dev/emwi/zzz/kshader/common/ShaderUniform|>|(Int(3)).R|dev/emwi/zzz/kshader/common/ShaderUniform.value|, Q|dev/emwi/zzz/kshader/common/ShaderUniformValue|.R|dev/emwi/zzz/kshader/common/ShaderUniformValue.IntVecValue.IntVecValue|(R|kotlin/intArrayOf|(vararg(Int(3), Int(4))))) ->  {
+                ^box String(Fail: grid)
+            }
+        }
+
+        lval childVal: R|dev/emwi/zzz/kshader/common/ShaderUniformValue.ChildShaderValue| = (R|<local>/outer|.R|dev/emwi/zzz/kshader/common/ShaderEffect.uniforms|.R|SubstitutionOverride<kotlin/collections/List.get: R|dev/emwi/zzz/kshader/common/ShaderUniform|>|(Int(4)).R|dev/emwi/zzz/kshader/common/ShaderUniform.value| as? R|dev/emwi/zzz/kshader/common/ShaderUniformValue.ChildShaderValue|) ?: ^box String(Fail: bg is not ChildShaderValue)
+        when () {
+            !==(R|<local>/childVal|.R|dev/emwi/zzz/kshader/common/ShaderUniformValue.ChildShaderValue.effect|, R|<local>/inner|) ->  {
+                ^box String(Fail: child effect mismatch)
+            }
+        }
+
+        ^box String(OK)
+    }

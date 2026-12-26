@@ -1,0 +1,271 @@
+package dev.emwi.zzz.kshader.runtime.builtin.function
+
+import dev.emwi.zzz.kshader.common.Builtin
+import dev.emwi.zzz.kshader.common.annotation.ShaderIntrinsic
+import dev.emwi.zzz.kshader.runtime.builtin.type.Float2
+import dev.emwi.zzz.kshader.runtime.builtin.type.Float3
+import dev.emwi.zzz.kshader.runtime.builtin.type.Float4
+import dev.emwi.zzz.kshader.runtime.builtin.type.Half2
+import dev.emwi.zzz.kshader.runtime.builtin.type.Half3
+import dev.emwi.zzz.kshader.runtime.builtin.type.Half4
+
+// --- Angle / Trigonometry ---
+
+@ShaderIntrinsic(Builtin.RADIANS) fun radians(degrees: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.RADIANS) fun radians(degrees: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.RADIANS) fun radians(degrees: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.RADIANS) fun radians(degrees: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.DEGREES) fun degrees(radians: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DEGREES) fun degrees(radians: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DEGREES) fun degrees(radians: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DEGREES) fun degrees(radians: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.SIN) fun sin(angle: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIN) fun sin(angle: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIN) fun sin(angle: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIN) fun sin(angle: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIN) fun sin(angle: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIN) fun sin(angle: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIN) fun sin(angle: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIN) fun sin(angle: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.COS) fun cos(angle: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.COS) fun cos(angle: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.COS) fun cos(angle: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.COS) fun cos(angle: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.COS) fun cos(angle: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.COS) fun cos(angle: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.COS) fun cos(angle: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.COS) fun cos(angle: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.TAN) fun tan(angle: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TAN) fun tan(angle: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TAN) fun tan(angle: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TAN) fun tan(angle: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TAN) fun tan(angle: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TAN) fun tan(angle: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TAN) fun tan(angle: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TAN) fun tan(angle: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.ASIN) fun asin(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ASIN) fun asin(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ASIN) fun asin(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ASIN) fun asin(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.ACOS) fun acos(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ACOS) fun acos(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ACOS) fun acos(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ACOS) fun acos(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.ATAN) fun atan(yOverX: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ATAN) fun atan(yOverX: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ATAN) fun atan(yOverX: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ATAN) fun atan(yOverX: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ATAN) fun atan(y: Double, x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ATAN) fun atan(y: Float2, x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ATAN) fun atan(y: Float3, x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ATAN) fun atan(y: Float4, x: Float4): Float4 = error("Shader intrinsic")
+
+// --- Exponential ---
+
+@ShaderIntrinsic(Builtin.POW) fun pow(x: Double, y: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.POW) fun pow(x: Float2, y: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.POW) fun pow(x: Float3, y: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.POW) fun pow(x: Float4, y: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.POW) fun pow(x: Float, y: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.POW) fun pow(x: Half2, y: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.POW) fun pow(x: Half3, y: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.POW) fun pow(x: Half4, y: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.EXP) fun exp(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.EXP) fun exp(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.EXP) fun exp(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.EXP) fun exp(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.LOG) fun log(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LOG) fun log(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LOG) fun log(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LOG) fun log(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.EXP2) fun exp2(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.EXP2) fun exp2(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.EXP2) fun exp2(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.EXP2) fun exp2(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.LOG2) fun log2(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LOG2) fun log2(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LOG2) fun log2(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LOG2) fun log2(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.SQRT) fun sqrt(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SQRT) fun sqrt(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SQRT) fun sqrt(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SQRT) fun sqrt(x: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SQRT) fun sqrt(x: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SQRT) fun sqrt(x: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SQRT) fun sqrt(x: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SQRT) fun sqrt(x: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.INVERSE_SQRT) fun inversesqrt(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.INVERSE_SQRT) fun inversesqrt(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.INVERSE_SQRT) fun inversesqrt(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.INVERSE_SQRT) fun inversesqrt(x: Float4): Float4 = error("Shader intrinsic")
+
+// --- Common ---
+
+@ShaderIntrinsic(Builtin.ABS) fun abs(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ABS) fun abs(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ABS) fun abs(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ABS) fun abs(x: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ABS) fun abs(x: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ABS) fun abs(x: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ABS) fun abs(x: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ABS) fun abs(x: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.SIGN) fun sign(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIGN) fun sign(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIGN) fun sign(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SIGN) fun sign(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.FLOOR) fun floor(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.FLOOR) fun floor(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.FLOOR) fun floor(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.FLOOR) fun floor(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.TRUNC) fun trunc(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TRUNC) fun trunc(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TRUNC) fun trunc(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.TRUNC) fun trunc(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.ROUND) fun round(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ROUND) fun round(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ROUND) fun round(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.ROUND) fun round(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.CEIL) fun ceil(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CEIL) fun ceil(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CEIL) fun ceil(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CEIL) fun ceil(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.FRACT) fun fract(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.FRACT) fun fract(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.FRACT) fun fract(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.FRACT) fun fract(x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.SATURATE) fun saturate(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SATURATE) fun saturate(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SATURATE) fun saturate(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SATURATE) fun saturate(x: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SATURATE) fun saturate(x: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SATURATE) fun saturate(x: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SATURATE) fun saturate(x: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SATURATE) fun saturate(x: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.MOD) fun mod(x: Double, y: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MOD) fun mod(x: Float2, y: Double): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MOD) fun mod(x: Float3, y: Double): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MOD) fun mod(x: Float4, y: Double): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MOD) fun mod(x: Float2, y: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MOD) fun mod(x: Float3, y: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MOD) fun mod(x: Float4, y: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Double, y: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Float2, y: Double): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Float3, y: Double): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Float4, y: Double): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Float2, y: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Float3, y: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Float4, y: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Float, y: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Half2, y: Float): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Half3, y: Float): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Half4, y: Float): Half4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Half2, y: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Half3, y: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIN) fun min(x: Half4, y: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Double, y: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Float2, y: Double): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Float3, y: Double): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Float4, y: Double): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Float2, y: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Float3, y: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Float4, y: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Float, y: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Half2, y: Float): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Half3, y: Float): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Half4, y: Float): Half4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Half2, y: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Half3, y: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MAX) fun max(x: Half4, y: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Double, minVal: Double, maxVal: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Float2, minVal: Double, maxVal: Double): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Float3, minVal: Double, maxVal: Double): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Float4, minVal: Double, maxVal: Double): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Float2, minVal: Float2, maxVal: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Float3, minVal: Float3, maxVal: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Float4, minVal: Float4, maxVal: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Float, minVal: Float, maxVal: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Half2, minVal: Float, maxVal: Float): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Half3, minVal: Float, maxVal: Float): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Half4, minVal: Float, maxVal: Float): Half4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Half2, minVal: Half2, maxVal: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Half3, minVal: Half3, maxVal: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.CLAMP) fun clamp(x: Half4, minVal: Half4, maxVal: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Double, y: Double, a: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Float2, y: Float2, a: Double): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Float3, y: Float3, a: Double): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Float4, y: Float4, a: Double): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Float2, y: Float2, a: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Float3, y: Float3, a: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Float4, y: Float4, a: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Float, y: Float, a: Float): Float = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Half2, y: Half2, a: Float): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Half3, y: Half3, a: Float): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Half4, y: Half4, a: Float): Half4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Half2, y: Half2, a: Half2): Half2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Half3, y: Half3, a: Half3): Half3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.MIX) fun mix(x: Half4, y: Half4, a: Half4): Half4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.STEP) fun step(edge: Double, x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.STEP) fun step(edge: Double, x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.STEP) fun step(edge: Double, x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.STEP) fun step(edge: Double, x: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.STEP) fun step(edge: Float2, x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.STEP) fun step(edge: Float3, x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.STEP) fun step(edge: Float4, x: Float4): Float4 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.SMOOTH_STEP) fun smoothstep(edge0: Double, edge1: Double, x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SMOOTH_STEP) fun smoothstep(edge0: Double, edge1: Double, x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SMOOTH_STEP) fun smoothstep(edge0: Double, edge1: Double, x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SMOOTH_STEP) fun smoothstep(edge0: Double, edge1: Double, x: Float4): Float4 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SMOOTH_STEP) fun smoothstep(edge0: Float2, edge1: Float2, x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SMOOTH_STEP) fun smoothstep(edge0: Float3, edge1: Float3, x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.SMOOTH_STEP) fun smoothstep(edge0: Float4, edge1: Float4, x: Float4): Float4 = error("Shader intrinsic")
+
+// --- Geometric ---
+
+@ShaderIntrinsic(Builtin.LENGTH) fun length(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LENGTH) fun length(x: Float2): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LENGTH) fun length(x: Float3): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.LENGTH) fun length(x: Float4): Double = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.DISTANCE) fun distance(p0: Double, p1: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DISTANCE) fun distance(p0: Float2, p1: Float2): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DISTANCE) fun distance(p0: Float3, p1: Float3): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DISTANCE) fun distance(p0: Float4, p1: Float4): Double = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.DOT) fun dot(x: Double, y: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DOT) fun dot(x: Float2, y: Float2): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DOT) fun dot(x: Float3, y: Float3): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.DOT) fun dot(x: Float4, y: Float4): Double = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.CROSS) fun cross(x: Float3, y: Float3): Float3 = error("Shader intrinsic")
+
+@ShaderIntrinsic(Builtin.NORMALIZE) fun normalize(x: Double): Double = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.NORMALIZE) fun normalize(x: Float2): Float2 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.NORMALIZE) fun normalize(x: Float3): Float3 = error("Shader intrinsic")
+@ShaderIntrinsic(Builtin.NORMALIZE) fun normalize(x: Float4): Float4 = error("Shader intrinsic")

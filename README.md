@@ -2,132 +2,123 @@
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-> ⚠️ **Notice: Prototype & Active Refactoring**  
-> This project is currently an experimental prototype. The codebase is under active development, requires refactoring, and the API is not yet stable.
+> **Status: Experimental Prototype**  
+> KShader is under active development and the API is not yet stable.
 
-**KShader** is an embedded type-safe Kotlin DSL for authoring [SkSL (Skia Shading Language)](https://skia.org/docs/user/sksl/) shaders in Kotlin Multiplatform and Compose Multiplatform projects.
-
----
-
-## 💡 Why KShader?
-
-In Compose Multiplatform (Desktop, Android, WebAssembly) and Skiko applications, shaders are traditionally authored as **raw strings** passed directly to `RuntimeEffect.makeForShader(...)`.
-
-### The Problem with Raw Strings
-
-- ❌ **No Compile-Time Checking:** A simple typo in a variable or uniform name, a missing semicolon, an invalid swizzle (e.g. `.xyw` on a `float2`), or a type mismatch will compile fine in Kotlin, but crash your application at runtime when Skia attempts to parse the shader.
-- ❌ **No IDE Autocomplete:** Writing SkSL inside a multi-line string means losing code completion for types, vector swizzles, and math intrinsics.
-- ❌ **Fragile Maintenance:** Refactoring code or renaming uniforms requires manual search-and-replace inside string literals with no compiler guarantees.
-
-### What KShader Provides
-
-KShader provides a strongly-typed Kotlin DSL that represents the SkSL AST:
-- **Compile-Time Safety:** Vector dimensions, matrix operations, scalar types, and swizzles are checked by the Kotlin compiler before your code ever runs.
-- **IDE Assistance:** Autocomplete for SkSL types (`SFloat3`, `SHalf4`, `float2x2`), math intrinsics (`sin`, `cos`, `length`, `dot`), and swizzling.
-- **Clean SkSL Generation:** The DSL builds an AST and generates clean, valid SkSL ready for `RuntimeEffect.makeForShader(...)`.
+**KShader** is a Kotlin Multiplatform **K2 compiler plugin** + runtime + Compose integration for authoring [SkSL (Skia Shading Language)](https://skia.org/docs/user/sksl/) / AGSL shaders directly in type-safe Kotlin classes.
 
 ---
 
-## 🔍 Code Comparison
+## Why KShader?
 
-Below is a comparison of authoring the same 3D raymarching tunnel shader:
+In Compose Multiplatform (Android, Desktop, JS, WebAssembly), shaders are traditionally written as **raw strings** passed to `RuntimeEffect.makeForShader(...)` or `android.graphics.RuntimeShader(...)`:
 
-### Before: Raw String SkSL
+- **No compile-time checking:** Typos, invalid swizzles, or type mismatches only fail at runtime.
+- **No IDE autocomplete:** No completion for vector/matrix types, swizzles, or math built-ins.
+- **Fragile maintenance:** Renaming uniforms or helpers requires manual string edits.
 
-```kotlin
-// The traditional way: shader logic inside an unchecked string
-val rawSksl = """
-    uniform float iTime;
-    uniform float2 iResolution;
+With KShader, you write a regular Kotlin class annotated with `@Shader`:
 
-    float f(float3 p) {
-        float p_z = p.z - iTime * 10.0;
-        float a = p_z * 0.1;
-        float2 p_xy = p.xy * mat2(cos(a), sin(a), -sin(a), cos(a));
-        float qwe = 0.1 - length(cos(p_xy) + sin(float2(p.y, p_z)));
-        return qwe;
-    }
+- **Compile-time safety:** Types, swizzles (`xyzw`, `rgba`, `stpq`), operators, and recursion are validated at compile time (including `RECURSION_NOT_ALLOWED_IN_SHADER`).
+- **Compiler-generated SkSL & uniform packing:** The K2 compiler plugin lowers Kotlin IR → `ShaderProgram` IR → SkSL, makes the primary constructor `private`, and generates `Companion.shaderCode` + `Companion.invoke(...)` returning `ShaderEffect`.
+- **Zero-recomposition Compose integration:** `Modifier.drawWithShader { ... }` reads Compose `State` in the **draw phase** and caches compiled Skia/Android shaders by `shaderCode` (including nested `ChildShader` uniforms).
 
-    half4 main(float2 fragcoord) {
-        float3 d = 0.5 - float3(fragcoord.xy, 1.0) / iResolution.y;
-        float3 p = float3(0.0);
-        for (int i = 0; i < 32; i++) {
-            p += f(p) * d;
-        }
-        float3 col = (sin(p) + float3(2.0, 5.0, 12.0)) / length(p);
-        return half4(half3(col), 1.0);
-    }
-""".trimIndent()
+---
 
-// Any syntax error or type mismatch here only crashes at runtime:
-val effect = RuntimeEffect.makeForShader(rawSksl)
-```
-
-### After: With KShader DSL
+## Example
 
 ```kotlin
-// The KShader way: type-safe Kotlin DSL
-val notargsShader = shader {
-    val iTime by uniform(SFloat)
-    val iResolution by uniform(SFloat2)
-
-    val f by fn(SFloat3, SFloat) { p ->
-        val p_z by p.z - iTime * 10.0.f
-        val a by p_z * 0.1.f
-        val p_xy by p.xy * float2x2(cos(a), sin(a), -sin(a), cos(a))
-        val qwe by 0.1.f - length(cos(p_xy) + sin(float2(p.y, p_z)))
-        returns(qwe)
+@Shader
+class TunnelShader(
+    val iTime: Float,
+    val iResolution: Float2,
+) {
+    fun f(p: Float3): Double {
+        val pz = p.z - iTime * 10.0
+        val a = pz * 0.1
+        val pxy = p.xy * Float2x2(cos(a), sin(a), -sin(a), cos(a))
+        return 0.1 - length(cos(pxy) + sin(Float2(p.y, pz)))
     }
 
-    main { fragcoord ->
-        val d by 0.5.f - float3(fragcoord.xy, 1.0.f) / iResolution.y
-        var p by float3(0.0.f)
-        loop(0 until 32) {
-            p += f(p) * d
+    fun main(fragCoord: Float2): Half4 {
+        val d = 0.5 - Float3(fragCoord.xy, 1.0) / iResolution.y
+        var p = Float3(0.0)
+        for (i in 0 until 32) {
+            p = p + d * f(p)
         }
-        val col by (sin(p) + float3(2.0.f, 5.0.f, 12.0.f)) / length(p)
-        half4(col.h, 1.0.h)
+        val col = (sin(p) + Float3(2.0, 5.0, 12.0)) / length(p)
+        return Half4(col.x.toFloat(), col.y.toFloat(), col.z.toFloat(), 1.0f)
     }
 }
 
-val effect = RuntimeEffect.makeForShader(notargsShader.toSkslString())
+// Use in Compose Multiplatform (Android / Desktop / JS / WasmJs):
+Box(
+    modifier = Modifier
+        .fillMaxSize()
+        .drawWithShader {
+            TunnelShader(time, Float2(size.width.toDouble(), size.height.toDouble()))
+        }
+)
 ```
 
 ---
 
-## 🚀 Live Preview
+## Live Preview
 
-A live WebAssembly preview running the raymarching tunnel shader is hosted on **GitHub Pages**:
+A live WebAssembly preview running the shader gallery is hosted on **GitHub Pages**:
 
-👉 **[Launch Live Demo](https://emwi-zzz.github.io/KShader/)**  
-*(Click **"▶ Run Render"** on the page to start the shader)*
+**[Launch Live Demo](https://emwi-zzz.github.io/KShader/)**
 
 ---
 
-## 🛠️ Running the Wasm Sample Locally
+## Running Samples Locally
 
-The Wasm sample in `samples/wasm` is an independent Gradle project. You can run it locally with live reloading:
+Both samples consume KShader modules from `mavenLocal()`. Publish them first:
 
+```bash
+./gradlew publishToMavenLocal
+```
+
+### Shader Gallery (`samples/wasm`)
 ```bash
 ./gradlew -p samples/wasm wasmJsBrowserDevelopmentRun
 ```
-*(or navigate to `cd samples/wasm && ./gradlew wasmJsBrowserDevelopmentRun`)*
 
-To build the static distribution for GitHub Pages:
+To build the static distribution:
 ```bash
 ./gradlew -p samples/wasm wasmJsBrowserDistribution
 ```
 
----
-
-## 📂 Project Structure
-
-- [`core`](core): Kotlin Multiplatform core library containing the AST, scopes, and types for the eDSL.
-- [`sksl-typegen`](sksl-typegen): Code generation tool producing type-safe wrappers for SkSL types, intrinsics, and operations.
-- [`samples/wasm`](samples/wasm): Independent sample project rendering the shader via Compose Multiplatform on WebAssembly.
+### Interactive Mandelbrot (`samples/mandelbrot` — Android & Web)
+- **Web:** `./gradlew -p samples/mandelbrot wasmJsBrowserDevelopmentRun`
+- **Android:** `./gradlew -p samples/mandelbrot installDebug` (or open in Android Studio)
 
 ---
 
-## 📄 License
+## Project Structure
+
+- [`common`](common): Shared annotations (`@Shader`, `@ShaderIntrinsic`, `@ShaderIntrinsicType`, `@ShaderOperator`, `@ShaderSwizzle`), `Builtin` enum, `CompiledShader`, `ShaderEffect`, and `ShaderUniformValue`.
+- [`core`](core): `ShaderProgram` IR model and `SkslIrVisitor` (IR → SkSL code generator).
+- [`run-time`](run-time): Shader built-in types (`Bool`/`Int`/`Float`/`Half` vectors, `Float2x2..4x4` matrices, `ChildShader`), generated full swizzles, and core math built-in functions.
+- [`compiler-plugin`](compiler-plugin): K2 FIR extensions (`KShaderFirDeclarationGenerationExtension`, `KShaderFirStatusTransformerExtension`, annotation & recursion checkers) and IR lowering (`KotlinToShaderIRMapper`, `KShaderIrExtension`).
+- [`compose`](compose): Compose Multiplatform integration (`Modifier.drawWithShader`, `shaderOverlay`, `shaderRenderEffect`) backed by Skia (`skiaMain`) and Android AGSL (`androidMain`).
+- [`samples/wasm`](samples/wasm): WebAssembly shader gallery (Tunnel, Plasma, Ripple, Metaballs, Checker Warp).
+- [`samples/mandelbrot`](samples/mandelbrot): Multiplatform (Android + Web) interactive Mandelbrot explorer.
+
+---
+
+## Running Tests
+
+```bash
+# Core IR & SkSL visitor tests
+./gradlew :core:test
+
+# Compiler plugin tests (Kotlin -> ShaderProgram IR, FIR diagnostics, box tests)
+./gradlew :compiler-plugin:k2420Test
+```
+
+---
+
+## License
 
 This project is licensed under the Apache License, Version 2.0. See the [LICENSE](LICENSE) file for details.

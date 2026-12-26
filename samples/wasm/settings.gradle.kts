@@ -12,15 +12,10 @@ plugins {
 
 dependencyResolutionManagement {
     repositories {
+        mavenLocal()
         google()
         mavenCentral()
     }
 }
 
 rootProject.name = "sample-wasm"
-
-includeBuild("../..") {
-    dependencySubstitution {
-        substitute(module("dev.emwi-zzz:core")).using(project(":core"))
-    }
-}

@@ -1,18 +1,29 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    kotlin("multiplatform")
+    alias(libs.plugins.kotlinMultiplatform)
+    `maven-publish`
 }
 val generatedPath = rootProject.extra["generatedPath"] as String
+
+/*
 val skslTypeGeneratorTask = project.tasks.register("skslTypeGenerator") {
     dependsOn(":sksl-typegen:run")
     outputs.dir(generatedPath)
 }
 
+
 @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
 kotlin.sourceSets.getByName("commonMain").generatedKotlin.srcDir(skslTypeGeneratorTask)
 
+
+*/
 kotlin {
     jvmToolchain(25)
     jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+        }
         testRuns.named("test") {
             executionTask.configure {
                 useJUnitPlatform()
@@ -27,16 +38,19 @@ kotlin {
     sourceSets {
         commonMain {
             kotlin.srcDirs("src/main/kotlin")
+            dependencies {
+                implementation(project(":common"))
+            }
         }
         commonTest {
             dependencies {
-                implementation(kotlin("test"))
+                implementation(libs.kotlin.test)
             }
         }
         jvmTest {
             kotlin.srcDirs("src/test/kotlin")
             dependencies {
-                implementation(kotlin("reflect"))
+                implementation(libs.kotlin.reflect)
             }
         }
     }

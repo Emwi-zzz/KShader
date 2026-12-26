@@ -1,0 +1,32 @@
+[versions]
+kotlin = "2.4.20"
+junit = "4.13.1"
+kctfork = "0.14.0"
+kotlinMin = "2.2.20"
+publish = "0.37.0"
+devkit = "0.0.4-dev-408"
+compose = "1.12.1"
+composeLib = "1.12.1"
+agp = "9.1.1"
+
+[libraries]
+junit = { module = "junit:junit", version.ref = "junit" }
+kotlin-compiler-embeddable = { module = "org.jetbrains.kotlin:kotlin-compiler-embeddable", version.ref = "kotlin" }
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+kctfork-core = { module = "dev.zacsweers.kctfork:core", version.ref = "kctfork" }
+
+devkit-settings = { module = "org.jetbrains.kotlin.compiler.plugin.devkit:settings", version.ref = "devkit" }
+devkit-plugins = { module = "org.jetbrains.kotlin.compiler.plugin.devkit:plugins", version.ref = "devkit" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeLib" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeLib" }
+
+[plugins]
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-multiplatform-min = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlinMin" }
+gradle-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "publish" }
+compiler-plugin-devkit = { id = "org.jetbrains.kotlin.compiler.plugin.devkit.compiler-plugin", version.ref = "devkit" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+androidKotlinMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }

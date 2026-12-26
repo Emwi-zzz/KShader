@@ -1,0 +1,191 @@
+FILE: KShaderFirRecursionChecker.kt
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class DirectRecursionShader : R|kotlin/Any| {
+        private constructor(): R|DirectRecursionShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun f(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^f this@R|/DirectRecursionShader|.R|/DirectRecursionShader.f|(R|<local>/x|.R|kotlin/Int.minus|(Int(1)))
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|DirectRecursionShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class MutualRecursionShader : R|kotlin/Any| {
+        private constructor(): R|MutualRecursionShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun a(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^a this@R|/MutualRecursionShader|.R|/MutualRecursionShader.b|(R|<local>/x|.R|kotlin/Int.minus|(Int(1)))
+        }
+
+        public final fun b(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^b this@R|/MutualRecursionShader|.R|/MutualRecursionShader.a|(R|<local>/x|.R|kotlin/Int.minus|(Int(1)))
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|MutualRecursionShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class NonRecursiveShader : R|kotlin/Any| {
+        private constructor(): R|NonRecursiveShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun leaf(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^leaf R|<local>/x|.R|kotlin/Int.plus|(Int(1))
+        }
+
+        public final fun helper(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^helper this@R|/NonRecursiveShader|.R|/NonRecursiveShader.leaf|(R|<local>/x|).R|kotlin/Int.times|(Int(2))
+        }
+
+        public final fun main(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^main this@R|/NonRecursiveShader|.R|/NonRecursiveShader.helper|(R|<local>/x|).R|kotlin/Int.plus|(this@R|/NonRecursiveShader|.R|/NonRecursiveShader.leaf|(R|<local>/x|))
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|NonRecursiveShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class ThreeCycleShader : R|kotlin/Any| {
+        private constructor(): R|ThreeCycleShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun a(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^a this@R|/ThreeCycleShader|.R|/ThreeCycleShader.b|(R|<local>/x|)
+        }
+
+        public final fun b(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^b this@R|/ThreeCycleShader|.R|/ThreeCycleShader.c|(R|<local>/x|)
+        }
+
+        public final fun c(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^c this@R|/ThreeCycleShader|.R|/ThreeCycleShader.a|(R|<local>/x|)
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|ThreeCycleShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class BranchRecursionShader : R|kotlin/Any| {
+        private constructor(): R|BranchRecursionShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun fact(n: R|kotlin/Int|): R|kotlin/Int| {
+            ^fact when () {
+                CMP(<=, R|<local>/n|.R|kotlin/Int.compareTo|(Int(1))) ->  {
+                    Int(1)
+                }
+                else ->  {
+                    R|<local>/n|.R|kotlin/Int.times|(this@R|/BranchRecursionShader|.R|/BranchRecursionShader.fact|(R|<local>/n|.R|kotlin/Int.minus|(Int(1))))
+                }
+            }
+
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|BranchRecursionShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class DiamondDagShader : R|kotlin/Any| {
+        private constructor(): R|DiamondDagShader| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun shared(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^shared R|<local>/x|.R|kotlin/Int.plus|(Int(1))
+        }
+
+        public final fun left(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^left this@R|/DiamondDagShader|.R|/DiamondDagShader.shared|(R|<local>/x|).R|kotlin/Int.times|(Int(2))
+        }
+
+        public final fun right(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^right this@R|/DiamondDagShader|.R|/DiamondDagShader.shared|(R|<local>/x|).R|kotlin/Int.plus|(Int(3))
+        }
+
+        public final fun main(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^main this@R|/DiamondDagShader|.R|/DiamondDagShader.left|(R|<local>/x|).R|kotlin/Int.plus|(this@R|/DiamondDagShader|.R|/DiamondDagShader.right|(R|<local>/x|))
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|DiamondDagShader.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    public final class RegularRecursiveClass : R|kotlin/Any| {
+        public constructor(): R|RegularRecursiveClass| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun f(x: R|kotlin/Int|): R|kotlin/Int| {
+            ^f when () {
+                CMP(<=, R|<local>/x|.R|kotlin/Int.compareTo|(Int(0))) ->  {
+                    Int(0)
+                }
+                else ->  {
+                    this@R|/RegularRecursiveClass|.R|/RegularRecursiveClass.f|(R|<local>/x|.R|kotlin/Int.minus|(Int(1)))
+                }
+            }
+
+        }
+
+    }

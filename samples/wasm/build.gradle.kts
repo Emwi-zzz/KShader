@@ -1,7 +1,20 @@
 plugins {
-    kotlin("multiplatform") version "2.4.10"
+    kotlin("multiplatform") version "2.4.20"
     id("org.jetbrains.compose") version "1.12.1"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.10"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.20"
+}
+
+val kshaderVersion = "0.1.0-SNAPSHOT"
+
+val kshaderPlugin = configurations.create("kshaderPlugin") {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+
+dependencies {
+    kshaderPlugin("dev.emwi.zzz:compiler-plugin-k2420:$kshaderVersion")
+    kshaderPlugin("dev.emwi.zzz:core-jvm:$kshaderVersion")
+    kshaderPlugin("dev.emwi.zzz:common-jvm:$kshaderVersion")
 }
 
 kotlin {
@@ -17,17 +30,21 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation("dev.emwi-zzz:core")
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material)
-            implementation(compose.ui)
+            implementation("dev.emwi.zzz:compose:$kshaderVersion")
+            implementation("org.jetbrains.compose.runtime:runtime:1.12.1")
+            implementation("org.jetbrains.compose.foundation:foundation:1.12.1")
+            implementation("org.jetbrains.compose.material:material:1.12.1")
+            implementation("org.jetbrains.compose.ui:ui:1.12.1")
         }
     }
 }
 
-tasks.register<Copy>("publishToDocs") {
-    dependsOn("wasmJsBrowserDistribution")
-    from(layout.buildDirectory.dir("dist/wasmJs/productionExecutable"))
-    into(file("../../docs"))
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
+    compilerOptions {
+        freeCompilerArgs.add(
+            kshaderPlugin.elements.map { files ->
+                "-Xplugin=" + files.joinToString(",") { it.asFile.absolutePath }
+            },
+        )
+    }
 }

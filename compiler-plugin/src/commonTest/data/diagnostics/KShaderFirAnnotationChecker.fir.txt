@@ -1,0 +1,110 @@
+FILE: KShaderFirAnnotationChecker.kt
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class ShaderClass : R|kotlin/Any| {
+        private constructor(): R|ShaderClass| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|ShaderClass.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public open class ShaderOpenClass : R|kotlin/Any| {
+        private constructor(): R|ShaderOpenClass| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|ShaderOpenClass.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public abstract interface ShaderInterface : R|kotlin/Any| {
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|ShaderInterface.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public sealed class ShaderSealedClass : R|kotlin/Any| {
+        private constructor(): R|ShaderSealedClass| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|ShaderSealedClass.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final enum class ShaderEnumClass : R|kotlin/Enum<ShaderEnumClass>| {
+        private constructor(): R|ShaderEnumClass| {
+            super<R|kotlin/Enum<ShaderEnumClass>|>()
+        }
+
+        public final static fun values(): R|kotlin/Array<ShaderEnumClass>| {
+        }
+
+        public final static fun valueOf(value: R|kotlin/String|): R|ShaderEnumClass| {
+        }
+
+        public final static val entries: R|kotlin/enums/EnumEntries<ShaderEnumClass>|
+            public static get(): R|kotlin/enums/EnumEntries<ShaderEnumClass>|
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|ShaderEnumClass.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public sealed interface ShaderSealedInterface : R|kotlin/Any| {
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|ShaderSealedInterface.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }

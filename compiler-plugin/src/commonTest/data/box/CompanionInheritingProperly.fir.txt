@@ -1,0 +1,32 @@
+FILE: CompanionInheritingProperly.kt
+    @R|dev/emwi/zzz/kshader/common/annotation/Shader|() public final class ShaderClass : R|kotlin/Any| {
+        private constructor(): R|ShaderClass| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final companion object Companion : R|dev/emwi/zzz/kshader/runtime/CompiledShader| {
+            public final val shaderCode: R|kotlin/String|
+                public get(): R|kotlin/String|
+
+            public final operator fun invoke(): R|dev/emwi/zzz/kshader/common/ShaderEffect|
+
+            private constructor(): R|ShaderClass.Companion| {
+                super<R|kotlin/Any|>()
+            }
+
+        }
+
+    }
+    public final fun box(): R|kotlin/String| {
+        lval comp: R|ShaderClass.Companion| = Q|ShaderClass|
+        ^box when () {
+            (R|<local>/comp| is R|dev/emwi/zzz/kshader/runtime/CompiledShader|) ->  {
+                String(OK)
+            }
+            else ->  {
+                String(Fail:
+ShaderClass's companion object do not inherit CompiledShader interface)
+            }
+        }
+
+    }
