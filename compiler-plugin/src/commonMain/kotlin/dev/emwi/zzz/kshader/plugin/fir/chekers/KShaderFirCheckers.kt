@@ -8,6 +8,7 @@ import org.jetbrains.kotlin.fir.analysis.checkers.expression.ExpressionCheckers
 class KShaderFirDeclarationCheckers : DeclarationCheckers() {
     override val regularClassCheckers: Set<FirRegularClassChecker> = setOf(
         KShaderFirAnnotationChecker(),
+        KShaderFirRecursionChecker(),
     )
 }
 
